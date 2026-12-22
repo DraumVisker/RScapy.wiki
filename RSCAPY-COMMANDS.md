@@ -1,0 +1,499 @@
+# RScapy Command Reference
+
+Use `rscapy shell` for the named byte buffers below. Rhai examples belong in the default `rscapy` workspace, not the shell. See the [handbook](https://github.com/DraumVisker/RScapy/wiki/RSCAPY-HANDBOOK#choose-an-interface), [current scripting inventory](https://github.com/DraumVisker/RScapy/wiki/COMMANDS) and [keyboard shortcuts](https://github.com/DraumVisker/RScapy/wiki/KEYBOARD-SHORTCUTS).
+
+## Workspace
+
+- raw NAME HEX
+- let NAME HEX
+- vars
+- glance
+- copy SOURCE TARGET
+- unset NAME
+- length NAME
+
+## Offline binary inspection
+
+- hex NAME
+- checksum NAME
+
+## Offline binary editing
+
+- append NAME HEX
+- patch NAME OFFSET HEX
+- insert NAME OFFSET HEX
+- remove NAME OFFSET LENGTH
+- resize NAME LENGTH
+- xor NAME OFFSET MASK
+
+Offsets are zero-based.
+Offsets can be decimal or hexadecimal with 0x prefix.
+Raw bytes are preserved without automatic normalization.
+
+## Rhai
+
+- bytes("01 02 03")
+- byte_length(packet)
+- checksum(packet)
+- hex(packet)
+
+## Workbench
+
+- F1 Help
+- F2 History
+- F3 Glance
+- F4 Inspector
+- F5 Execute
+- F6 Select variable
+- F7 Save
+- F8 Restore
+- F9 Clear editor
+- F10 Exit
+
+## Status
+
+Raw editing and command sharing are implemented.
+Protocol-specific policy enforcement is not implemented.
+No live network transmission is provided by this upgrade.
+
+
+## IPv6 Extension Inspection
+
+    rscapy inspect-ipv6-ext HEX
+
+Inspect an IPv6 packet beginning at its base header.
+
+Reports extension offsets, lengths, options,
+routing fields and fragmentation information.
+
+## Packet Manipulation
+
+See architecture/PACKET_MANIPULATION.md for
+available manipulation capabilities, wire policies
+and planned features.
+
+## Raw packet manipulation
+
+    rscapy packet-edit HEX OFFSET LENGTH REPLACEMENT_HEX
+
+Offsets are zero-based byte offsets.
+
+Replace:
+
+    rscapy packet-edit 00010203 1 2 aabb
+
+Expected result:
+
+    00aabb03
+
+Insert:
+
+    rscapy packet-edit 00010203 2 0 ff
+
+Expected result:
+
+    0001ff0203
+
+Delete:
+
+    rscapy packet-edit 00010203 1 2 -
+
+Expected result:
+
+    0003
+
+This is an offline raw-byte operation.
+
+It does not automatically recalculate packet
+checksums, protocol lengths or dependent fields.
+
+## Packet normalization
+
+    rscapy packet-normalize HEX
+
+Recalculate supported IP lengths and checksums.
+
+## Structured packet editing
+
+    rscapy packet-set HEX LAYER FIELD VALUE
+
+Layer indexes are zero-based.
+
+Values can be decimal or hexadecimal with 0x prefix.
+
+## Protocol scaffolding
+
+    cargo xtask new-protocol example
+
+Creates a draft under .local/protocol-drafts.
+
+Generated drafts require actual protocol implementation
+and tests before registration.
+
+## Packet comparison
+
+    rscapy packet-compare BEFORE_HEX AFTER_HEX
+
+Reports positional byte differences with bounded output.
+
+## Raw layer removal
+
+    rscapy packet-remove-layer PROTOCOL HEX INDEX
+
+Removes the selected decoded layer byte range.
+
+## Raw layer insertion
+
+    rscapy packet-insert-layer PROTOCOL HEX INDEX INSERT_HEX
+
+Inserts raw bytes before the selected decoded layer.
+
+These layer operations do not automatically repair
+protocol dependencies or checksums.
+
+## Rhai packet manipulation
+
+    packet_clone(packet)
+    packet_compare(before, after)
+    packet_edit_hex(packet, offset, length, replacement)
+    packet_set_hex(packet, layer, field, value)
+    packet_normalize_hex(packet)
+    packet_inspect_unified(protocol, hex)
+
+All these operations are offline.
+
+## Protocol-aware IPv6 extension insertion
+
+    rscapy ipv6-ext-add HEX hop
+
+    rscapy ipv6-ext-add HEX destination
+
+## Protocol-aware IPv6 extension removal
+
+    rscapy ipv6-ext-remove HEX INDEX
+
+Unlike raw layer-range editing, these commands update
+supported protocol dependencies automatically.
+
+Indexes refer to extension headers, not all layers.
+
+## Resolve packet dependencies
+
+    rscapy packet-resolve HEX
+
+Optional explicit fields:
+
+    ip-length=N
+    ip-checksum=N
+    udp-length=N
+    udp-checksum=N
+
+Values accept decimal and 0x-prefixed hexadecimal.
+
+The current command supports unfragmented IPv4 UDP
+packets without IPv4 options.
+
+## Interactive packet workbench
+
+    rscapy workbench
+
+    rscapy workbench PROTOCOL HEX
+
+## Noninteractive workbench command
+
+    rscapy workbench-command PROTOCOL HEX COMMAND
+
+Supported commands:
+
+    load PROTOCOL HEX
+    show
+    hex
+    field LAYER NAME
+    set LAYER NAME VALUE
+    edit OFFSET LENGTH HEX
+    insert OFFSET HEX
+    remove OFFSET LENGTH
+    normalize
+    resolve
+    extension-add hop
+    extension-add destination
+    extension-remove INDEX
+    compare
+    undo
+    redo
+    reset
+    protocols
+    history
+    help
+
+## Native packet scripting
+
+    rscapy script-eval SCRIPT
+
+Example:
+
+    let pkt = ipv4_udp(
+        "192.0.2.1",
+        "192.0.2.2",
+        49152,
+        9000,
+        blob(4, 1)
+    );
+
+    print(pkt);
+    println(pkt);
+    print(pkt.show());
+
+The native scripting environment is currently
+separate from the Ratatui workbench.
+
+## Native API discovery
+
+    print(ls());
+    print(lsc());
+    print(help("send"));
+    print(api_counts());
+    print(api_inventory());
+    print(api_status("send"));
+
+## Packet utilities
+
+    print(hexstr(pkt));
+    print(hexdump(pkt));
+    let bytes = raw(pkt);
+    let other = copy(pkt);
+    print(hexdiff(pkt, other));
+    print(haslayer(pkt, "ipv4"));
+    print(layers(pkt));
+
+Network API entries marked planned are not
+available for execution.
+
+## Native layer composition
+
+    let stack = IP(
+        "192.0.2.1",
+        "192.0.2.2"
+    ) / UDP(49152,9000) / Raw("Hello");
+
+    let pkt = stack.build();
+
+    print(pkt.show());
+
+## PacketList
+
+    let packets = PacketList();
+
+    packets.push(pkt);
+
+    print(packets.length);
+
+    print(packets.summary());
+
+    let copy = packets[0];
+
+## Default interactive environment
+
+    rscapy
+
+F5 executes the current script.
+F10 exits.
+
+The existing script-eval, workbench and other
+subcommands remain available for automation.
+
+The default TUI uses native packet scripting,
+packet composition, PacketList and API discovery.
+
+## Network API
+
+    print(get_if_list());
+    print(send_preview(pkt));
+    print(send_memory(pkt));
+
+The sendp API requires an Ethernet packet,
+a concrete interface and explicit one-shot
+TUI permission.
+
+F12 arms or revokes permission.
+F5 executes the current submission.
+
+`send` has partial raw IPv4 support. It is not a general Layer 3 backend. Network operations require an authorized environment and appropriate OS permissions.
+
+The default TUI theme is Dracula.
+
+## Offline response matching
+
+    answers(response, request)
+
+    let result = sr_memory(request, candidates);
+    print(result.summary());
+
+    let response = sr1_memory(request, candidates);
+
+These operations examine supplied native packets
+and do not transmit or capture network traffic.
+
+## Alpha.7.1 TUI commands
+
+    protocol_info("ipv4")
+
+    let inspect_target = "reply";
+
+    send(packet)
+
+send requires explicit F12 authorization and suitable OS privileges.
+
+Do not arm the network for offline tests.
+
+## Capture commands
+
+    let capture = rdpcap("/tmp/example.pcap");
+
+    print(capture.summary());
+
+    let pkt = capture.get(0);
+
+    let inspect_target = "pkt";
+
+    wrpcapng("/tmp/new-output.pcapng",capture);
+
+F11 is reserved. Use `print(capture.summary());` to inspect the collection.
+
+F12 authorizes one live network operation.
+
+Live capture:
+
+    sniff(iface,filter,count,timeout_ms)
+
+The bounded `sniff` operation accepts at most 32 records and 2000 ms. The [continuous recorder](https://github.com/DraumVisker/RScapy/wiki/USER-GUIDE#continuous-live-capture) uses a separate storage model.
+
+## Byte manipulation
+
+    let bytes = slice_bytes(pkt,28,5);
+
+    let edited = replace_bytes(pkt,28,5,bytes);
+
+These functions return independent packet values.
+
+Length and checksum normalization is not automatic.
+
+## Typed fields and layer snapshots
+
+    getlayer(pkt,0)
+
+    getlayer(pkt,"udp")
+
+    getlayer(pkt,"udp",0)
+
+    getfieldval(pkt,0,"ttl")
+
+    setfieldval(pkt,0,"ttl",32)
+
+    layer_bytes(pkt,1)
+
+    add_extension(pkt,"hop")
+
+    add_extension(pkt,"destination")
+
+    remove_extension(pkt,0)
+
+Structured mutations preserve the existing
+packet undo and redo history.
+
+## Generic packet draft
+
+    let draft = PacketDraft();
+
+    add_layer(draft,"ipv4",#{
+        src: ipv4_bytes("192.0.2.1"),
+        dst: ipv4_bytes("192.0.2.2")
+    });
+
+    add_layer(draft,"udp",#{
+        sport: 49152,
+        dport: 9000
+    });
+
+    set_payload(draft,"Hello");
+
+    let pkt = build(draft);
+
+    let inspect_target = "pkt";
+
+Supported additional operations:
+
+    packet_draft(pkt)
+    insert_layer(draft,index,protocol,fields)
+    remove_layer(draft,index)
+    replace_layer(draft,index,protocol,fields)
+    setfieldval(draft,index,field,value)
+    remove_payload(draft)
+    build_wire(draft,"automatic")
+    build_wire(draft,"manual")
+    apply_draft(pkt,draft)
+
+All draft operations are offline.
+
+## Background capture
+
+Start requires explicit F12 permission.
+
+    sniff_start(interface, filter, count, timeout_ms)
+
+Poll without blocking:
+
+    print(sniff_status());
+
+Request cancellation:
+
+    sniff_cancel();
+
+Collect after completion:
+
+    let capture = sniff_collect();
+
+The maximum capture duration remains 2000 ms
+after capture setup.
+
+Ctrl+X requests cancellation.
+
+After collection, use `print(capture.summary());` to inspect the result.
+
+## Professional workspace controls
+
+    Ctrl+P          Command reference
+    Ctrl+R          Restore layout
+    Ctrl+Left       Narrow editor column
+    Ctrl+Right      Widen editor column
+    Ctrl+Up         Reduce upper panel height
+    Ctrl+Down       Increase upper panel height
+    Ctrl+N          Next decoded layer
+    Ctrl+B          Previous decoded layer
+    Ctrl+G          Toggle layer hex
+
+In Capture view, Up and Down select a packet.
+Enter loads the selected packet for inspection.
+
+## Alpha.10 advanced workspace
+
+    Ctrl+T      Expandable protocol tree
+    Ctrl+H      Protocol hex coloring
+    Ctrl+P      Search workspace commands
+
+Protocol tree:
+
+    Up/Down     Select layer
+    Enter       Expand or collapse
+
+Command palette and completion:
+
+    Up/Down     Select candidate
+    Enter       Accept
+    Escape      Close
+
+F10 remains available while popups are open.
+
+Ctrl+X requests capture cancellation.
+
+Network permission remains explicit.

@@ -1,0 +1,374 @@
+# Historical validation report
+
+```text
+RScapy Request/Response Foundation
+Version: 0.7.0-alpha.7
+Date: 2026-12-19T19:48:23.595255
+Baseline commit: e1a241ac54e58b6edc3967934304d380dd95b196
+Baseline tests: 717
+Discovered tests: 735
+Registered protocols: 17
+Total: 91 | Implemented: 34 | Partial: 20 | Planned: 37
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+UDP response matching tests: PASS
+Native ResponseSet tests: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+Release build: PASS
+Dracula source preservation: PASS
+Syntax highlighting preservation: PASS
+Scroll engine preservation: PASS
+Packet manipulation regression: PASS
+Offline transmission regression: PASS
+Live L3 transmission: Pending
+Live request/response: Pending
+Network timeouts: Pending
+Live network tests: Not performed
+GitHub publication: Pending
+GitHub CI: Not verified
+Log: .local/logs/response-engine-20261219-194705-048572.log
+
+Stage 1: Native IPv4
+Version: 0.7.0-alpha.7.1
+Discovered tests: 742
+Total: 91 | Implemented: 34 | Partial: 21 | Planned: 36
+Local quality gates: PASS
+Live network tests: Not performed
+Public release: Pending
+Log: .local/master-alpha7-1/run-20261219-210717-162958.log
+
+Stage 2: TUI inspection
+Version: 0.7.0-alpha.7.1
+Discovered tests: 744
+Total: 91 | Implemented: 34 | Partial: 21 | Planned: 36
+Local quality gates: PASS
+Live network tests: Not performed
+Public release: Pending
+Log: .local/master-alpha7-1/run-20261219-210717-162958.log
+
+Stage 3: SDK features
+Version: 0.7.0-alpha.7.1
+Discovered tests: 745
+Total: 91 | Implemented: 34 | Partial: 21 | Planned: 36
+Local quality gates: PASS
+Live network tests: Not performed
+Public release: Pending
+Log: .local/master-alpha7-1/run-20261219-210717-162958.log
+
+Stage 4: Protocol metadata
+Version: 0.7.0-alpha.7.1
+Discovered tests: 747
+Total: 92 | Implemented: 35 | Partial: 21 | Planned: 36
+Local quality gates: PASS
+Live network tests: Not performed
+Public release: Pending
+Log: .local/master-alpha7-1/run-20261219-210717-162958.log
+
+Stage 5: Robustness and benchmark
+Version: 0.7.0-alpha.7.1
+Discovered tests: 749
+Total: 92 | Implemented: 35 | Partial: 21 | Planned: 36
+Local quality gates: PASS
+Live network tests: Not performed
+Public release: Pending
+Log: .local/master-alpha7-1/run-20261219-210717-162958.log
+
+Stage 6: Release preparation
+Version: 0.7.0-alpha.7.1
+Discovered tests: 749
+Total: 92 | Implemented: 35 | Partial: 21 | Planned: 36
+Local quality gates: PASS
+Live network tests: Not performed
+Public release: Pending
+Log: .local/master-alpha7-1/run-20261219-210717-162958.log
+
+RScapy Alpha.8 Capture Framework
+Version: 0.7.0-alpha.8
+Baseline: 5da8768e02b658d50a699fbe6c38bbf769c8625f
+Tests: 763
+Total: 95 | Implemented: 36 | Partial: 27 | Planned: 32
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+PCAP roundtrip: PASS
+PCAPNG roundtrip: PASS
+Overwrite protection: PASS
+Capture limit tests: PASS
+Cancellation before IO: PASS
+Offline SDK: PASS
+Workspace tests: PASS
+Release build: PASS
+SDK documentation: PASS
+Dracula preservation: PASS
+Live network capture: Not tested
+Manual TUI acceptance: Pending
+Interactive cancellation: Pending
+Live request response: Pending
+GitHub publication: Pending
+Log: .local/logs/capture-alpha8-20261219-213007-341847.log
+
+Professional Dracula Recovery
+Date: 2026-12-19T21:39:52.185088
+Version: 0.7.0-alpha.8
+Baseline tests: 763
+Validated tests: 769
+Clippy collapsible-if correction: PASS
+Rustfmt: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+Professional UI tests: PASS
+Capture regression tests: PASS
+Offline SDK tests: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+Release build: PASS
+Total: 95 | Implemented: 36 | Partial: 27 | Planned: 32
+Manual TUI acceptance: Pending
+Log: .local/logs/dracula-recovery-20261219-213900-687088.log
+
+Dracula panel alignment
+Date: 2026-12-19T21:42:24.422225
+Vertical layout: 60/40 in both columns
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+Release build: PASS
+Manual visual acceptance: Pending
+Log: .local/logs/dracula-alignment-20261219-214142-900326.log
+
+Alpha.9 Byte Engine foundation
+Date: 2026-12-20T06:52:19.778543
+Tests: 782
+Total: 99 | Implemented: 37 | Partial: 30 | Planned: 32
+Strict Clippy: PASS
+Workspace tests: PASS
+Offline SDK: PASS
+Release build: PASS
+Manual TUI acceptance: Pending
+Log: .local/logs/packet-engine-20261220-065039-537880.log
+
+Alpha.9 Field and Layer Engine
+Date: 2026-12-20T07:00:55.899217
+Baseline tests: 782
+Validated tests: 803
+Total: 102 | Implemented: 38 | Partial: 35 | Planned: 29
+Registered protocols: 17
+Typed field access: PASS
+Layer snapshot tests: PASS
+Field edit undo: PASS
+IPv6 extension tests: PASS
+Offline SDK: PASS
+Strict Clippy: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+Release build: PASS
+Dracula source preservation: PASS
+Manual TUI acceptance: Pending
+Generic composition: Pending
+Log: .local/logs/field-layer-engine-20261220-065914-871469.log
+
+Alpha.9 Generic Packet Engine Recovery
+Version: 0.7.0-alpha.9
+Date: 2026-12-20T07:39:19.186036
+Baseline tests: 803
+Validated tests: 826
+Total: 113 | Implemented: 44 | Partial: 41 | Planned: 28
+Registered protocols: 17
+Clippy match guard correction: PASS
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+Generic construction tests: PASS
+Transactional draft tests: PASS
+Layer manipulation tests: PASS
+Supported dependency repair: PASS
+Bounded offline mutation tests: PASS
+Packet undo integration: PASS
+Offline SDK: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+SDK documentation: PASS
+Release build: PASS
+Dracula preservation: PASS
+Manual TUI acceptance: Pending
+Comprehensive fuzzing: Pending
+General dependency inference: Pending
+Live network tests: Not performed
+Publication: Pending
+Log: .local/logs/generic-alpha9-recovery-20261220-073738-807881.log
+
+Alpha.10 Stage A Background Capture
+Date: 2026-12-20T08:02:05.541224
+Baseline tests: 826
+Validated tests: 838
+Total: 117 | Implemented: 46 | Partial: 43 | Planned: 28
+Background worker tests: PASS
+Cancellation tests: PASS
+One-shot permission tests: PASS
+Strict Clippy: PASS
+Workspace tests: PASS
+Offline SDK: PASS
+Release build: PASS
+Live network capture: Not tested
+Manual TUI acceptance: Pending
+Log: .local/logs/async-capture-20261220-080047-020187.log
+
+Alpha.10 Professional Workspace
+Date: 2026-12-20T08:13:34.164950
+Baseline tests: 838
+Validated tests: 852
+Total: 117 | Implemented: 46 | Partial: 43 | Planned: 28
+Resizable layout model: PASS
+Scroll position tests: PASS
+Layer inspection bridge: PASS
+Strict Clippy: PASS
+Offline SDK: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+Release build: PASS
+Manual TUI acceptance: Pending
+Live network acceptance: Pending
+Remaining Alpha.10 features: Pending
+Log: .local/logs/alpha10-workspace-20261220-081239-577977.log
+
+Alpha.10 Corrected Advanced Workspace
+Version: 0.7.0-alpha.10
+Date: 2026-12-20T08:26:49.213247
+Baseline tests: 852
+Validated tests: 868
+Total: 117 | Implemented: 46 | Partial: 43 | Planned: 28
+Registered protocols: 17
+Ambiguous patch correction: PASS
+Recovered module integration: PASS
+Command popup integration: PASS
+Completion acceptance: PASS
+Expandable protocol tree: PASS
+Protocol range tests: PASS
+Inspection snapshot tests: PASS
+Global popup exit: PASS
+Background capture regression: PASS
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+Offline SDK: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+SDK documentation: PASS
+Release build: PASS
+Manual workspace acceptance: Pending
+Live network acceptance: Pending
+Live request-response: Pending
+Public release: Pending
+Log: .local/logs/alpha10-corrected-20261220-082516-058795.log
+
+RScapy Beta Release Preparation
+Version: 0.9.0-beta.1
+Date: 2026-12-20T08:40:36.979722
+Baseline tests: 868
+Validated tests: 874
+Total: 117 | Implemented: 46 | Partial: 43 | Planned: 28
+Registered protocols: 17
+Workspace packages: 16
+Versioned dependencies: 35
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+Public SDK contract: PASS
+Offline SDK: PASS
+Individual SDK features: PASS
+All SDK features: PASS
+Standalone SDK example: PASS
+Workspace regression tests: PASS
+Documentation tests: PASS
+SDK documentation: PASS
+Release build: PASS
+Package metadata validation: PASS
+Cargo audit: PASS
+Cargo deny: NOT CONFIGURED
+Historical sensitive-path candidates: 1
+Full secret-content audit: Pending
+Comprehensive fuzzing: Pending
+Dependency license review: Pending
+Project license: Pending approval
+Cargo package verification: Pending
+Remote CI acceptance: Pending
+Live network acceptance: Pending
+Live request-response: Pending
+Stable release approval: Pending
+Publication: DISABLED
+Log: .local/logs/beta-release-20261220-083901-905959.log
+
+RScapy First Release Candidate
+Version: 1.0.0-rc.1
+Date: 2026-12-20T08:50:29.700445
+Baseline: 0.9.0-beta.1
+Baseline tests: 874
+Validated tests: 877
+Total: 117 | Implemented: 46 | Partial: 43 | Planned: 28
+Registered protocols: 17
+Workspace packages: 16
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+Offline SDK: PASS
+Individual SDK features: PASS
+All SDK features: PASS
+Standalone SDK example: PASS
+Bounded parser regression: PASS
+Package metadata: PASS
+Release build: PASS
+Cargo audit: PASS
+Cargo deny: NOT CONFIGURED
+Secret scan: NOT RUN
+Sensitive historical paths: 0
+Stable release: BLOCKED
+Public publication: DISABLED
+
+Remaining release gates:
+- Dependency license policy not configured
+- Full Git content secret scan not performed
+- Project license approval and text required
+- Normalized crates.io package verification pending
+- Remote CI acceptance pending
+- Authorized live network acceptance pending
+- Live request-response must be completed or excluded from stable scope
+- Comprehensive fuzzing and benchmark review pending
+- Final stable API compatibility review pending
+- Manual workspace acceptance pending
+- Private vulnerability reporting channel pending
+- Explicit public release approval pending
+
+Log: .local/logs/release-candidate-20261220-084851-188112.log
+
+RC1 Capture Dashboard Recovery
+Date: 2026-12-20T09:33:21.842566
+Version: 1.0.0-rc.1
+Validated tests: 885
+Total: 117 | Implemented: 46 | Partial: 43 | Planned: 28
+Formatting: PASS
+Cargo check: PASS
+Strict Clippy: PASS
+Archive retention tests: PASS
+2048-record serialization regression: PASS
+Truncated record serialization: PASS
+Malformed content serialization: PASS
+Empty captured payload serialization: PASS
+Workspace tests: PASS
+Documentation tests: PASS
+Offline SDK: PASS
+Release build: PASS
+License: MIT OR Apache-2.0
+License metadata: PASS
+Cargo audit: PASS
+Live dashboard acceptance: Pending
+Zero packet loss guarantee: Not possible
+Stable publication: BLOCKED
+Log: .local/logs/capture-recovery-20261220-093212-108147.log
+
+```
