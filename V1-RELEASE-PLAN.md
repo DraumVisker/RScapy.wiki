@@ -1,6 +1,6 @@
 # RScapy 1.0 release decision
 
-**Decision: keep the current tree at release candidate status.** There is no evidence-based release date yet. Release when the gates below are met on a specific reviewed commit, not when a particular test count is reached. This plan proposes a sequence; it does not waive [stable gates](https://github.com/DraumVisker/RScapy/wiki/STABLE-RELEASE-GATES) or the [public checklist](https://github.com/DraumVisker/RScapy/wiki/PUBLIC-RELEASE-CHECKLIST).
+**Decision: release 1.0.0 for the [offline scope](https://github.com/DraumVisker/RScapy/wiki/RELEASE-SCOPE).** The maintainer accepted the remaining limitations for this release. The evidence below is revision-specific. Open items in the [stable gates](https://github.com/DraumVisker/RScapy/wiki/STABLE-RELEASE-GATES) and [public checklist](https://github.com/DraumVisker/RScapy/wiki/PUBLIC-RELEASE-CHECKLIST), including extended malformed-input testing, terminal acceptance and live testing of the exact binary, remain follow-up work, not successful test results.
 
 ## Qualification checkpoint
 

@@ -1,7 +1,7 @@
 
 # RScapy SDK Release Guide
 
-Version: 1.0.0-rc.1
+Version: 1.0.0
 
 The public facade is the rscapy crate.
 
@@ -32,7 +32,7 @@ The prelude provides packet construction,
 typed fields, protocol registration, packet
 drafts, layer inspection and bounded byte edits.
 
-Candidate APIs may still change. See the [custom protocol walkthrough](https://github.com/DraumVisker/RScapy/wiki/RSCAPY-HANDBOOK#extend-the-catalog) and [stable release plan](https://github.com/DraumVisker/RScapy/wiki/V1-RELEASE-PLAN).
+The stable contract covers the documented offline SDK subset only. See the [custom protocol walkthrough](https://github.com/DraumVisker/RScapy/wiki/RSCAPY-HANDBOOK#extend-the-catalog) and [stable release plan](https://github.com/DraumVisker/RScapy/wiki/V1-RELEASE-PLAN).
 
 ## Offline compatibility checks
 
